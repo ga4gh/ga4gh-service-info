@@ -26,6 +26,7 @@ $RECYCLE.BIN/
 
 .*
 !.gitignore
+!.github/
 *~
 
 # KDE
@@ -53,10 +54,6 @@ tramp
 *.un~
 Session.vim
 
-
-#********** Travis CI **********
-
-!.travis.yml
 
 #********** IntelliJ files ******
 *.iml
