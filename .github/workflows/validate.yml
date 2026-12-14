@@ -1,0 +1,63 @@
+name: Validate OpenAPI spec
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate service-info.yaml
+    runs-on: ubuntu-latest
+    env:
+      FILE_TO_VALIDATE: service-info.yaml
+      VALIDATOR_URL: http://localhost:8080/validator/debug
+
+    # Run the Swagger validator (the engine behind validator.swagger.io)
+    # locally, so the checked-out file is validated without relying on the
+    # public service or on raw.githubusercontent.com URLs.
+    services:
+      swagger-validator:
+        image: swaggerapi/swagger-validator-v2:v2.1.11
+        ports:
+          - 8080:8080
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Wait for validator to start
+        run: |
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null "$VALIDATOR_URL"; then
+              echo "Validator is up after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::Swagger validator did not start within 60s"
+          exit 1
+
+      - name: Validate ${{ env.FILE_TO_VALIDATE }}
+        run: |
+          echo "Validating $FILE_TO_VALIDATE"
+          output=$(curl -sS --fail-with-body \
+            -X POST \
+            -H 'Content-Type: application/yaml' \
+            -H 'Accept: application/json' \
+            --data-binary "@$FILE_TO_VALIDATE" \
+            "$VALIDATOR_URL")
+
+          echo "$output" | jq .
+
+          # Same rule as the old Travis job: fail on any message that is not a warning.
+          errors=$(echo "$output" | jq '.schemaValidationMessages // [] | map(select(.level != "warning")) | length')
+          if [ "$errors" -ne 0 ]; then
+            echo "::error file=$FILE_TO_VALIDATE::$errors validation error(s) found"
+            exit 1
+          fi
+          echo "No validation errors."

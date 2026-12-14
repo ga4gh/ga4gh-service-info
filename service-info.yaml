@@ -1,14 +1,14 @@
 openapi: 3.0.2
 info:
   title: 'GA4GH service-info API specification'
-  description: 'A way for a service to describe basic metadata concerning a service alongside a set of capabilities and/or limitations of the service. More information on [GitHub](https://github.com/ga4gh-discovery/ga4gh-service-info/).'
-  version: 1.0.0
+  description: 'A way for a service to describe basic metadata concerning a service alongside a set of capabilities and/or limitations of the service. More information on [GitHub](https://github.com/ga4gh/ga4gh-service-info/).'
+  version: 1.1.0
   license:
     name: 'Apache 2.0'
-    url: 'https://raw.githubusercontent.com/ga4gh-discovery/ga4gh-service-info/develop/LICENSE'
+    url: 'https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/main/LICENSE'
   contact:
-    name: 'GA4GH Discovery Networks Team'
-    email: 'ga4gh-discovery-networks@ga4gh.org'
+    name: 'GA4GH Tech Team'
+    email: 'ga4gh-tech-team@ga4gh.org'
 security:
   - bearerAuth: []
 paths:
@@ -138,7 +138,8 @@ components:
         type:
           description: >-
             The type of the GeoJSON object which must be `Feature`.
-          const: Feature
+          enum:
+            - Feature
         geometry:
           description: >-
             The geographic point object uses the default units from the
@@ -153,7 +154,8 @@ components:
               description: >-
                 The type of the GeoJSON geometry which must be `Point` for the context
                 of this service.
-              const: Point
+              enum:
+               - Point
             coordinates:
               description: >-
                 An array of 2 (North/latitude, East/longitude) or 3 (North, East, elevation)
@@ -164,7 +166,7 @@ components:
                 format: float
               minItems: 2
               maxItems: 3
-              examples:
+              example:
                 - - 47.37
                   - 8.55
                 - - 45.97249611
@@ -185,7 +187,7 @@ components:
           properties:
             label:
               type: string
-              examples:
+              example:
                 - Gainesville, United States of America
                 - Zurich, Switzerland
                 - Str Marasesti 5, 300077 Timisoara, Romania
@@ -196,7 +198,7 @@ components:
                 The optional name of the city the point location maps to.
                 It should be considered secondary to the location values
                 in interpreting the geographic location.
-              Examples:
+              example:
                 - Gainesville
                 - Zurich
                 - Hinxton
@@ -206,7 +208,7 @@ components:
               description: >-
                 The optional name of the country the location maps to,
                 for checks and procedural convenience (see notes for `city`).
-              examples:
+              example:
                 - Korea, Republic of
                 - Rwanda
                 - Switzerland
@@ -215,7 +217,7 @@ components:
                 The optional [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3)
                 code of the country the location maps to.
               type: string
-              examples:
+              example:
                 - KOR
                 - RWA
                 - CHE
