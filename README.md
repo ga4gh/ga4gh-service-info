@@ -2,7 +2,8 @@
 
 # GA4GH Service Info Specification
 
-<sup>`develop` branch status: </sup> [![Build Status](https://img.shields.io/github/actions/workflow/status/ga4gh/ga4gh-service-info/validate.yml?branch=develop&label=build)](https://github.com/ga4gh/ga4gh-service-info/actions/workflows/validate.yml?query=branch%3Adevelop) <a href="https://github.com/ga4gh/ga4gh-service-info/blob/develop/service-info.yaml"><img src="https://validator.swagger.io/validator?url=https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/develop/service-info.yaml" alt="Swagger Validator" height="20em" width="72em"></a> [![License](https://img.shields.io/badge/license-Apache%202-blue.svg)](https://raw.githubusercontent.com/ga4gh-discovery/ga4gh-service-info/develop/LICENSE)
+<sup>`develop` branch status: </sup> [![Build Status](https://img.shields.io/github/actions/workflow/status/ga4gh/ga4gh-service-info/validate.yml?branch=develop&label=build)](https://github.com/ga4gh/ga4gh-service-info/actions/workflows/validate.yml?query=branch%3Adevelop) <a href="https://github.com/ga4gh/ga4gh-service-info/blob/develop/service-info.yaml"><img src="https://validator.swagger.io/validator?url=https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/develop/service-info.yaml" alt="Swagger Validator" height="20em" width="72em"></a> [![License](https://img.shields.io/badge/license-Apache%202-blue.svg)](https://raw.githubusercontent.com/ga4gh-discovery/ga4gh-service-info/develop/LICENSE) [![DOI](https://img.shields.io/badge/DOI-10.59756/j8--2f3--q3z-blue)](https://doi.org/10.59756/j8-2f3-q3z)
+
 
 Service discovery is at the root of any computational workflow using web-based APIs. Traditionally, this is hard-coded into workflows, and discovery is a manual process. Service-info provides a way for an API to expose a set of metadata to help discovery and aggregation of services via computational methods. It also allows a server/implementation to describe its capabilities and limitations.
 
@@ -10,7 +11,13 @@ This document is intended to be used by service-info implementors and consumers.
 
 ## Specification
 
-Service-info is described in our [OpenAPI specification](./service-info.yaml), which can be visualised using [Swagger Editor](https://editor.swagger.io/?url=https://raw.githubusercontent.com/ga4gh-discovery/ga4gh-service-info/develop/service-info.yaml).
+Service Info is described in our OpenAPI specification, which can be visualised using Swagger Editor. The following table provides links to each official release of the specification, as well as the stable development branch.
+
+| Branch / Release | Release Date | Source | Swagger Editor |
+|-|-|-|-|
+| **develop:** The stable development branch, into which feature branches are merged. | ongoing | [develop](https://github.com/ga4gh/ga4gh-service-info/tree/develop) | [Swagger Editor](https://editor.swagger.io?url=https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/develop/service-info.yaml)
+| **release v1.1.0:** Introduces geolocation for indicating where services are based globally. | TBD | [v1.1.0](https://github.com/ga4gh/ga4gh-service-info/tree/v1.1.0) | [Swagger Editor](https://editor.swagger.io?url=https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/v1.1.0/service-info.yaml)
+| **release v1.0.0:** The initial release of Service Info, officially marking this specification as an approved GA4GH standard. | Feb 5th, 2020 | [v1.0.0](https://github.com/ga4gh/ga4gh-service-info/tree/v1.0.0) | [Swagger Editor](https://editor.swagger.io?url=https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/v1.0.0/service-info.yaml)
 
 ### Essentials
 
@@ -151,3 +158,7 @@ The following people have contributed to the design of this specification.
 - Milan Panik
 - Juha Tonroos
 - Brian O'Connor
+- Jeremy Adams
+- Jimmy Payyappilly
+- Venkat Malladi
+- Michael Baudis
